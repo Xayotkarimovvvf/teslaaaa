@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla Premium Experience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0f0f0f;
+    --text:#ffffff;
+    --accent:#e10600;
+    --card:#1c1c1c;
+}
+
+.light{
+    --bg:#f5f5f5;
+    --text:#111;
+    --card:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    z-index:1000;
+}
+
+header h1{
+    color:var(--accent);
+    letter-spacing:3px;
+}
+
+nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+}
+
+.toggle{
+    cursor:pointer;
+    padding:8px 15px;
+    border:1px solid var(--accent);
+    border-radius:20px;
+}
+
+section{
+    padding:120px 10%;
+    min-height:100vh;
+}
+
+.hero{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+.hero h2{
+    font-size:60px;
+    background:rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:10px;
+}
+
+.model{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color:var(--accent);
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#000;
+    color:#777;
+}
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px){
+    header{
+        padding:15px 30px;
+    }
+
+    .hero h2{
+        font-size:40px;
+    }
+
+    section{
+        padding:100px 5%;
+    }
+}
+
+@media (max-width: 768px){
+
+    header{
+        flex-direction:column;
+        padding:15px;
+    }
+
+    nav{
+        margin-top:10px;
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav a{
+        margin:5px 10px;
+        font-size:14px;
+    }
+
+    .hero h2{
+        font-size:28px;
+        padding:15px;
+    }
+
+    .model{
+        grid-template-columns:1fr;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+    h2{
+        font-size:22px;
+        text-align:center;
+    }
+
+    .card-content p{
+        font-size:14px;
+        line-height:1.5;
+    }
+
+}
+
+@media (max-width: 480px){
+
+    header h1{
+        font-size:18px;
+    }
+
+    .hero h2{
+        font-size:20px;
+    }
+
+    .toggle{
+        margin-top:8px;
+        font-size:12px;
+        padding:6px 10px;
+    }
+
+    .card img{
+        height:200px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TESLA</h1>
+    <nav>
+        <a href="#sedan">Sedan</a>
+        <a href="#crossover">Crossover</a>
+        <a href="#offroad">Off-Road</a>
+        <a href="#about">about</a>
+        <span class="toggle" onclick="toggleMode()">Dark / Light</span>
+    </nav>
+</header>
+
+<section class="hero">
+    <video autoplay muted loop>
+        <source src="https://cdn.coverr.co/videos/coverr-electric-car-1607/1080p.mp4" type="video/mp4">
+    </video>
+    <h2>Самые умные, безопасные и быстрые Tesla</h2>
+</section>
+
+<section id="sedan">
+    <h2>🥇 Model S Plaid — Самая быстрая и технологичная</h2>
+    <div class="model">
+        <div class="card">
+            <img src="./images/image copy.png">
+            <div class="card-content">
+                <h3>Интеллект и безопасность</h3>
+                <p>Разгон 0–100 км/ч всего за ~2 секунды. Максимальная скорость около 320 км/ч.</p>
+                <p>Система Autopilot анализирует дорогу в реальном времени с помощью 360° камер и датчиков.</p>
+                <p>Автоматическое экстренное торможение при обнаружении пешеходов, автомобилей или препятствий.</p>
+                <p>Интеллектуальное распознавание дорожных знаков и разметки.</p>
+                <p>Множественные подушки безопасности (Airbag) для максимальной защиты водителя и пассажиров.</p>
+                <p>Обновления программного обеспечения по воздуху (OTA).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="crossover">
+    <h2>🥈 Model X Plaid — Самый комфортный и умный кроссовер</h2>
+    <div class="model">
+        <div class="card">
+            <img src="./images/image copy 2.png">
+            <div class="card-content">
+                <h3>Технологии и комфорт</h3>
+                <p>Falcon Wing двери — уникальный футуристический дизайн.</p>
+                <p>Интеллектуальный автопилот с функцией удержания полосы и автоматической парковки.</p>
+                <p>Система предотвращения столкновений и автоматическая остановка при опасности.</p>
+                <p>Премиальный салон с большим сенсорным дисплеем.</p>
+                <p>Идеальный баланс мощности, безопасности и семейного комфорта.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="offroad">
+    <h2>🥉 Cybertruck — Самый прочный и выносливый</h2>
+    <div class="model">
+        <div class="card">
+            <img src="./images/image copy 3.png">
+            <div class="card-content">
+                <h3>Надёжность и сила</h3>
+                <p>Корпус из сверхпрочной нержавеющей стали.</p>
+                <p>Полный электрический привод для бездорожья.</p>
+                <p>Интеллектуальная система контроля устойчивости.</p>
+                <p>Автоматическое торможение при обнаружении препятствий.</p>
+                <p>Самый выносливый и инновационный электропикап.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>🥈 Tesla Model X Plaid — Интеллект нового поколения</h2>
+    <div class="model">
+        <div class="card">
+            <img src="./images/image.png">
+            <div class="card-content">
+                <h3>Tesla Model X Plaid оснащён передовой системой Autopilot, которая использует камеры, радары и ультразвуковые датчики для анализа окружающей среды в реальном времени.</h3>
+            <p> 🧠 Система Autopilot и распознавание людей
+
+Tesla Model X Plaid оснащён передовой системой Autopilot, которая использует камеры, радары и ультразвуковые датчики для анализа окружающей среды в реальном времени.
+
+Автомобиль способен:
+
+Распознавать пешеходов, велосипедистов и животных
+
+Автоматически снижать скорость при опасности
+
+Полностью останавливаться перед препятствием
+
+Анализировать дорожную разметку и знаки
+
+Контролировать «слепые зоны»
+
+Система 360° Vision создаёт цифровую модель окружающего пространства, обеспечивая максимальную безопасность.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="about">
+    <h2>🚙 Tesla Cybertruck — Внедорожные возможности</h2>
+    <div class="model">
+        <div class="card">
+            <img src="./images/image copy 4.png">
+            <div class="card-content">
+                <h3>  Дорожный просвет (клиренс): до 406 мм</h3>
+                <p>Глубина преодолеваемого брода: до 800 мм</p>
+                <p>Угол въезда: до 35°</p>
+                <p>Угол съезда: до 28°</p>
+                <p>Полный привод (AWD): двойной или тройной электромотор</p>
+                <p>Мощность: до 845 л.с. (в версии Cyberbeast)</p>
+                <p>Буксировочная способность: до 4 990 кг</p>
+                
+            </div>
+            
+        </div>
+    </div>
+</section>
+<footer>
+    © 2026 Tesla Premium Presentation | Создано с HTML, CSS и JavaScript
+</footer>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
